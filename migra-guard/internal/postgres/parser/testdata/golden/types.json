@@ -1,0 +1,476 @@
+{
+  "schema": {
+    "schemas": [
+      {
+        "name": "public",
+        "tables": [
+          {
+            "schema": "public",
+            "name": "all_types",
+            "columns": [
+              {
+                "name": "a",
+                "type": {
+                  "name": "smallint"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 2,
+                  "column": 5
+                }
+              },
+              {
+                "name": "b",
+                "type": {
+                  "name": "smallint"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 3,
+                  "column": 5
+                }
+              },
+              {
+                "name": "c",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 4,
+                  "column": 5
+                }
+              },
+              {
+                "name": "d",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 5,
+                  "column": 5
+                }
+              },
+              {
+                "name": "e",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 6,
+                  "column": 5
+                }
+              },
+              {
+                "name": "f",
+                "type": {
+                  "name": "bigint"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 7,
+                  "column": 5
+                }
+              },
+              {
+                "name": "g",
+                "type": {
+                  "name": "bigint"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 8,
+                  "column": 5
+                }
+              },
+              {
+                "name": "h",
+                "type": {
+                  "name": "boolean"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 9,
+                  "column": 5
+                }
+              },
+              {
+                "name": "i",
+                "type": {
+                  "name": "boolean"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 10,
+                  "column": 5
+                }
+              },
+              {
+                "name": "j",
+                "type": {
+                  "name": "character varying"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 11,
+                  "column": 5
+                }
+              },
+              {
+                "name": "k",
+                "type": {
+                  "name": "character varying",
+                  "length": 30
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 12,
+                  "column": 5
+                }
+              },
+              {
+                "name": "l",
+                "type": {
+                  "name": "character varying",
+                  "length": 40
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 13,
+                  "column": 5
+                }
+              },
+              {
+                "name": "m",
+                "type": {
+                  "name": "character",
+                  "length": 1
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 14,
+                  "column": 5
+                }
+              },
+              {
+                "name": "n",
+                "type": {
+                  "name": "character",
+                  "length": 3
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 15,
+                  "column": 5
+                }
+              },
+              {
+                "name": "o",
+                "type": {
+                  "name": "character",
+                  "length": 4
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 16,
+                  "column": 5
+                }
+              },
+              {
+                "name": "p",
+                "type": {
+                  "name": "text"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 17,
+                  "column": 5
+                }
+              },
+              {
+                "name": "q",
+                "type": {
+                  "name": "uuid"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 18,
+                  "column": 5
+                }
+              },
+              {
+                "name": "r",
+                "type": {
+                  "name": "date"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 19,
+                  "column": 5
+                }
+              },
+              {
+                "name": "s",
+                "type": {
+                  "name": "timestamp without time zone"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 20,
+                  "column": 5
+                }
+              },
+              {
+                "name": "t",
+                "type": {
+                  "name": "timestamp without time zone",
+                  "precision": 3
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 21,
+                  "column": 5
+                }
+              },
+              {
+                "name": "u",
+                "type": {
+                  "name": "timestamp without time zone"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 22,
+                  "column": 5
+                }
+              },
+              {
+                "name": "v",
+                "type": {
+                  "name": "timestamp with time zone"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 23,
+                  "column": 5
+                }
+              },
+              {
+                "name": "w",
+                "type": {
+                  "name": "timestamp with time zone",
+                  "precision": 0
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 24,
+                  "column": 5
+                }
+              },
+              {
+                "name": "x",
+                "type": {
+                  "name": "numeric"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 25,
+                  "column": 5
+                }
+              },
+              {
+                "name": "y",
+                "type": {
+                  "name": "numeric",
+                  "precision": 10,
+                  "scale": 0
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 26,
+                  "column": 5
+                }
+              },
+              {
+                "name": "z",
+                "type": {
+                  "name": "numeric",
+                  "precision": 12,
+                  "scale": 4
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 27,
+                  "column": 5
+                }
+              },
+              {
+                "name": "aa",
+                "type": {
+                  "name": "numeric",
+                  "precision": 8,
+                  "scale": 2
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 28,
+                  "column": 5
+                }
+              },
+              {
+                "name": "ab",
+                "type": {
+                  "name": "json"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 29,
+                  "column": 5
+                }
+              },
+              {
+                "name": "ac",
+                "type": {
+                  "name": "jsonb"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 30,
+                  "column": 5
+                }
+              },
+              {
+                "name": "ad",
+                "type": {
+                  "name": "integer",
+                  "array": true
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 31,
+                  "column": 5
+                }
+              },
+              {
+                "name": "ae",
+                "type": {
+                  "name": "text",
+                  "array": true
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 32,
+                  "column": 5
+                }
+              },
+              {
+                "name": "af",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 33,
+                  "column": 5
+                }
+              },
+              {
+                "name": "ag",
+                "type": {
+                  "name": "bigint"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "types.sql",
+                  "line": 34,
+                  "column": 5
+                }
+              },
+              {
+                "name": "ah",
+                "type": {
+                  "name": "smallint"
+                },
+                "not_null": true,
+                "default": "nextval('public.all_types_ah_seq'::regclass)",
+                "sequence": "all_types_ah_seq",
+                "source": {
+                  "file": "types.sql",
+                  "line": 35,
+                  "column": 5
+                }
+              },
+              {
+                "name": "ai",
+                "type": {
+                  "name": "bigint"
+                },
+                "not_null": true,
+                "default": "nextval('public.all_types_ai_seq'::regclass)",
+                "sequence": "all_types_ai_seq",
+                "source": {
+                  "file": "types.sql",
+                  "line": 36,
+                  "column": 5
+                }
+              },
+              {
+                "name": "aj",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "default": "nextval('public.all_types_aj_seq'::regclass)",
+                "sequence": "all_types_aj_seq",
+                "source": {
+                  "file": "types.sql",
+                  "line": 37,
+                  "column": 5
+                }
+              }
+            ],
+            "source": {
+              "file": "types.sql",
+              "line": 1,
+              "column": 14
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": []
+}

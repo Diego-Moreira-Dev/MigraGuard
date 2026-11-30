@@ -1,0 +1,670 @@
+{
+  "schema": {
+    "schemas": [
+      {
+        "name": "public",
+        "tables": []
+      },
+      {
+        "name": "shop",
+        "tables": [
+          {
+            "schema": "shop",
+            "name": "customer",
+            "columns": [
+              {
+                "name": "id",
+                "type": {
+                  "name": "bigint"
+                },
+                "not_null": true,
+                "identity": "always",
+                "sequence": "customer_id_seq",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 4,
+                  "column": 5
+                }
+              },
+              {
+                "name": "email",
+                "type": {
+                  "name": "text"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 5,
+                  "column": 5
+                }
+              },
+              {
+                "name": "tax_id",
+                "type": {
+                  "name": "character varying",
+                  "length": 20
+                },
+                "not_null": false,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 6,
+                  "column": 5
+                }
+              },
+              {
+                "name": "country",
+                "type": {
+                  "name": "character",
+                  "length": 2
+                },
+                "not_null": true,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 7,
+                  "column": 5
+                }
+              },
+              {
+                "name": "parent_id",
+                "type": {
+                  "name": "bigint"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 8,
+                  "column": 5
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "customer_pkey",
+              "columns": [
+                "id"
+              ],
+              "source": {
+                "file": "constraints.sql",
+                "line": 4,
+                "column": 44
+              }
+            },
+            "uniques": [
+              {
+                "name": "customer_country_tax_id_key",
+                "columns": [
+                  "country",
+                  "tax_id"
+                ],
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 11,
+                  "column": 5
+                }
+              },
+              {
+                "name": "customer_email_key",
+                "columns": [
+                  "email"
+                ],
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 5,
+                  "column": 25
+                }
+              }
+            ],
+            "checks": [
+              {
+                "name": "customer_email_check",
+                "expression": "char_length(email) \u003e 3",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 9,
+                  "column": 5
+                }
+              },
+              {
+                "name": "tax_id_format",
+                "expression": "tax_id ~ '^[0-9]+$'",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 10,
+                  "column": 5
+                }
+              }
+            ],
+            "foreign_keys": [
+              {
+                "name": "customer_parent_id_fkey",
+                "columns": [
+                  "parent_id"
+                ],
+                "ref_schema": "shop",
+                "ref_table": "customer",
+                "ref_columns": [
+                  "id"
+                ],
+                "on_update": "NO ACTION",
+                "on_delete": "NO ACTION",
+                "match": "SIMPLE",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 8,
+                  "column": 22
+                }
+              }
+            ],
+            "source": {
+              "file": "constraints.sql",
+              "line": 3,
+              "column": 14
+            }
+          },
+          {
+            "schema": "shop",
+            "name": "employee",
+            "columns": [
+              {
+                "name": "id",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 44,
+                  "column": 29
+                }
+              },
+              {
+                "name": "warehouse_id",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 44,
+                  "column": 53
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "employee_pkey",
+              "columns": [
+                "id"
+              ],
+              "source": {
+                "file": "constraints.sql",
+                "line": 44,
+                "column": 40
+              }
+            },
+            "checks": [
+              {
+                "name": "employee_id_positive",
+                "expression": "id \u003e 0",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 46,
+                  "column": 31
+                }
+              }
+            ],
+            "foreign_keys": [
+              {
+                "name": "employee_warehouse_id_fkey",
+                "columns": [
+                  "warehouse_id"
+                ],
+                "ref_schema": "shop",
+                "ref_table": "warehouse",
+                "ref_columns": [
+                  "id"
+                ],
+                "on_update": "NO ACTION",
+                "on_delete": "NO ACTION",
+                "match": "SIMPLE",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 44,
+                  "column": 74
+                }
+              }
+            ],
+            "source": {
+              "file": "constraints.sql",
+              "line": 44,
+              "column": 14
+            }
+          },
+          {
+            "schema": "shop",
+            "name": "order",
+            "columns": [
+              {
+                "name": "id",
+                "type": {
+                  "name": "bigint"
+                },
+                "not_null": true,
+                "identity": "by default",
+                "sequence": "order_id_seq",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 23,
+                  "column": 5
+                }
+              },
+              {
+                "name": "customer_id",
+                "type": {
+                  "name": "bigint"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 24,
+                  "column": 5
+                }
+              },
+              {
+                "name": "customer_country",
+                "type": {
+                  "name": "character",
+                  "length": 2
+                },
+                "not_null": true,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 25,
+                  "column": 5
+                }
+              },
+              {
+                "name": "customer_tax_id",
+                "type": {
+                  "name": "character varying",
+                  "length": 20
+                },
+                "not_null": false,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 26,
+                  "column": 5
+                }
+              },
+              {
+                "name": "created_at",
+                "type": {
+                  "name": "timestamp with time zone"
+                },
+                "not_null": true,
+                "default": "now()",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 27,
+                  "column": 5
+                }
+              },
+              {
+                "name": "note",
+                "type": {
+                  "name": "text"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 28,
+                  "column": 5
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "order_pk",
+              "columns": [
+                "id"
+              ],
+              "source": {
+                "file": "constraints.sql",
+                "line": 29,
+                "column": 5
+              }
+            },
+            "foreign_keys": [
+              {
+                "name": "order_customer_country_customer_tax_id_fkey",
+                "columns": [
+                  "customer_country",
+                  "customer_tax_id"
+                ],
+                "ref_schema": "shop",
+                "ref_table": "customer",
+                "ref_columns": [
+                  "country",
+                  "tax_id"
+                ],
+                "on_update": "NO ACTION",
+                "on_delete": "NO ACTION",
+                "match": "FULL",
+                "deferrable": true,
+                "initially_deferred": true,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 31,
+                  "column": 5
+                }
+              },
+              {
+                "name": "order_customer_id_fkey",
+                "columns": [
+                  "customer_id"
+                ],
+                "ref_schema": "shop",
+                "ref_table": "customer",
+                "ref_columns": [
+                  "id"
+                ],
+                "on_update": "CASCADE",
+                "on_delete": "RESTRICT",
+                "match": "SIMPLE",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 30,
+                  "column": 5
+                }
+              }
+            ],
+            "source": {
+              "file": "constraints.sql",
+              "line": 22,
+              "column": 14
+            }
+          },
+          {
+            "schema": "shop",
+            "name": "order_line",
+            "columns": [
+              {
+                "name": "order_id",
+                "type": {
+                  "name": "bigint"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 36,
+                  "column": 5
+                }
+              },
+              {
+                "name": "sku",
+                "type": {
+                  "name": "character varying",
+                  "length": 30
+                },
+                "not_null": true,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 37,
+                  "column": 5
+                }
+              },
+              {
+                "name": "quantity",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 38,
+                  "column": 5
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "order_line_pkey",
+              "columns": [
+                "order_id",
+                "sku"
+              ],
+              "source": {
+                "file": "constraints.sql",
+                "line": 39,
+                "column": 5
+              }
+            },
+            "checks": [
+              {
+                "name": "order_line_quantity_check",
+                "expression": "quantity \u003e 0",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 38,
+                  "column": 31
+                }
+              }
+            ],
+            "foreign_keys": [
+              {
+                "name": "order_line_order_id_fkey",
+                "columns": [
+                  "order_id"
+                ],
+                "ref_schema": "shop",
+                "ref_table": "order",
+                "ref_columns": [
+                  "id"
+                ],
+                "on_update": "NO ACTION",
+                "on_delete": "CASCADE",
+                "match": "SIMPLE",
+                "deferrable": true,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 36,
+                  "column": 30
+                }
+              },
+              {
+                "name": "order_line_sku_fkey",
+                "columns": [
+                  "sku"
+                ],
+                "ref_schema": "shop",
+                "ref_table": "product",
+                "ref_columns": [
+                  "sku"
+                ],
+                "on_update": "NO ACTION",
+                "on_delete": "NO ACTION",
+                "match": "SIMPLE",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 37,
+                  "column": 30
+                }
+              }
+            ],
+            "source": {
+              "file": "constraints.sql",
+              "line": 35,
+              "column": 14
+            }
+          },
+          {
+            "schema": "shop",
+            "name": "product",
+            "columns": [
+              {
+                "name": "sku",
+                "type": {
+                  "name": "character varying",
+                  "length": 30
+                },
+                "not_null": true,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 15,
+                  "column": 5
+                }
+              },
+              {
+                "name": "price",
+                "type": {
+                  "name": "numeric",
+                  "precision": 10,
+                  "scale": 2
+                },
+                "not_null": true,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 16,
+                  "column": 5
+                }
+              },
+              {
+                "name": "discounted",
+                "type": {
+                  "name": "numeric",
+                  "precision": 10,
+                  "scale": 2
+                },
+                "not_null": false,
+                "generated": "price * 0.9",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 17,
+                  "column": 5
+                }
+              },
+              {
+                "name": "stock",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "default": "0",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 18,
+                  "column": 5
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "product_pkey",
+              "columns": [
+                "sku"
+              ],
+              "source": {
+                "file": "constraints.sql",
+                "line": 15,
+                "column": 21
+              }
+            },
+            "checks": [
+              {
+                "name": "product_check",
+                "expression": "discounted \u003c= price",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 19,
+                  "column": 5
+                }
+              },
+              {
+                "name": "product_price_check",
+                "expression": "price \u003e 0",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 16,
+                  "column": 35
+                }
+              }
+            ],
+            "source": {
+              "file": "constraints.sql",
+              "line": 14,
+              "column": 14
+            }
+          },
+          {
+            "schema": "shop",
+            "name": "warehouse",
+            "columns": [
+              {
+                "name": "id",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 43,
+                  "column": 30
+                }
+              },
+              {
+                "name": "manager_id",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 43,
+                  "column": 54
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "warehouse_pkey",
+              "columns": [
+                "id"
+              ],
+              "source": {
+                "file": "constraints.sql",
+                "line": 43,
+                "column": 41
+              }
+            },
+            "foreign_keys": [
+              {
+                "name": "warehouse_manager_id_fkey",
+                "columns": [
+                  "manager_id"
+                ],
+                "ref_schema": "shop",
+                "ref_table": "employee",
+                "ref_columns": [
+                  "id"
+                ],
+                "on_update": "NO ACTION",
+                "on_delete": "SET NULL",
+                "match": "SIMPLE",
+                "source": {
+                  "file": "constraints.sql",
+                  "line": 45,
+                  "column": 37
+                }
+              }
+            ],
+            "source": {
+              "file": "constraints.sql",
+              "line": 43,
+              "column": 14
+            }
+          }
+        ],
+        "source": {
+          "file": "constraints.sql",
+          "line": 1,
+          "column": 1
+        }
+      }
+    ]
+  },
+  "warnings": []
+}

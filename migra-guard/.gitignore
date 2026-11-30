@@ -1,0 +1,17 @@
+# Build output
+/bin/
+/dist/
+
+# Test output
+coverage.out
+*.test
+
+# Local environment files may hold credentials
+.env
+.env.*
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store

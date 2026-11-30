@@ -1,0 +1,287 @@
+{
+  "schema": {
+    "schemas": [
+      {
+        "name": "public",
+        "tables": [
+          {
+            "schema": "public",
+            "name": "t",
+            "columns": [
+              {
+                "name": "x_y",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "naming.sql",
+                  "line": 8,
+                  "column": 17
+                }
+              }
+            ],
+            "checks": [
+              {
+                "name": "t_x_y_check",
+                "expression": "x_y \u003e 0",
+                "source": {
+                  "file": "naming.sql",
+                  "line": 8,
+                  "column": 29
+                }
+              },
+              {
+                "name": "t_x_y_check1",
+                "expression": "x_y \u003c 100",
+                "source": {
+                  "file": "naming.sql",
+                  "line": 8,
+                  "column": 45
+                }
+              }
+            ],
+            "source": {
+              "file": "naming.sql",
+              "line": 8,
+              "column": 14
+            }
+          },
+          {
+            "schema": "public",
+            "name": "t_x",
+            "columns": [
+              {
+                "name": "y",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "naming.sql",
+                  "line": 9,
+                  "column": 19
+                }
+              },
+              {
+                "name": "a",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "naming.sql",
+                  "line": 9,
+                  "column": 44
+                }
+              },
+              {
+                "name": "b",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "naming.sql",
+                  "line": 9,
+                  "column": 55
+                }
+              }
+            ],
+            "checks": [
+              {
+                "name": "t_x_check",
+                "expression": "a \u003c b",
+                "source": {
+                  "file": "naming.sql",
+                  "line": 9,
+                  "column": 66
+                }
+              },
+              {
+                "name": "t_x_check1",
+                "expression": "a \u003e 0 AND b \u003e 0",
+                "source": {
+                  "file": "naming.sql",
+                  "line": 9,
+                  "column": 81
+                }
+              },
+              {
+                "name": "t_x_y_check2",
+                "expression": "y \u003e 0",
+                "source": {
+                  "file": "naming.sql",
+                  "line": 9,
+                  "column": 29
+                }
+              }
+            ],
+            "source": {
+              "file": "naming.sql",
+              "line": 9,
+              "column": 14
+            }
+          },
+          {
+            "schema": "public",
+            "name": "this_table_name_is_long_enough_to_force_truncation_of_names",
+            "columns": [
+              {
+                "name": "this_column_name_is_also_quite_long_for_the_same_purpose",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "naming.sql",
+                  "line": 4,
+                  "column": 5
+                }
+              },
+              {
+                "name": "id",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "default": "nextval('public.this_table_name_is_long_enough_to_force_truncation_of_na_id_seq'::regclass)",
+                "sequence": "this_table_name_is_long_enough_to_force_truncation_of_na_id_seq",
+                "source": {
+                  "file": "naming.sql",
+                  "line": 5,
+                  "column": 5
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "this_table_name_is_long_enough_to_force_truncation_of_name_pkey",
+              "columns": [
+                "id"
+              ],
+              "source": {
+                "file": "naming.sql",
+                "line": 5,
+                "column": 15
+              }
+            },
+            "uniques": [
+              {
+                "name": "this_table_name_is_long_enoug_this_column_name_is_also_quit_key",
+                "columns": [
+                  "this_column_name_is_also_quite_long_for_the_same_purpose"
+                ],
+                "source": {
+                  "file": "naming.sql",
+                  "line": 4,
+                  "column": 70
+                }
+              }
+            ],
+            "source": {
+              "file": "naming.sql",
+              "line": 3,
+              "column": 14
+            }
+          },
+          {
+            "schema": "public",
+            "name": "u",
+            "columns": [
+              {
+                "name": "id",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "default": "nextval('public.u_id_seq1'::regclass)",
+                "sequence": "u_id_seq1",
+                "source": {
+                  "file": "naming.sql",
+                  "line": 13,
+                  "column": 17
+                }
+              }
+            ],
+            "source": {
+              "file": "naming.sql",
+              "line": 13,
+              "column": 14
+            }
+          },
+          {
+            "schema": "public",
+            "name": "u_id_seq",
+            "columns": [
+              {
+                "name": "id",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "naming.sql",
+                  "line": 12,
+                  "column": 24
+                }
+              }
+            ],
+            "source": {
+              "file": "naming.sql",
+              "line": 12,
+              "column": 14
+            }
+          },
+          {
+            "schema": "public",
+            "name": "v",
+            "columns": [
+              {
+                "name": "a",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "naming.sql",
+                  "line": 16,
+                  "column": 17
+                }
+              }
+            ],
+            "uniques": [
+              {
+                "name": "v_a_key1",
+                "columns": [
+                  "a"
+                ],
+                "source": {
+                  "file": "naming.sql",
+                  "line": 16,
+                  "column": 62
+                }
+              }
+            ],
+            "checks": [
+              {
+                "name": "v_a_key",
+                "expression": "a \u003e 0",
+                "source": {
+                  "file": "naming.sql",
+                  "line": 16,
+                  "column": 28
+                }
+              }
+            ],
+            "source": {
+              "file": "naming.sql",
+              "line": 16,
+              "column": 14
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": []
+}

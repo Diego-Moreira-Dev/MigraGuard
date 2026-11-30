@@ -1,0 +1,9 @@
+version: 2
+database:
+  driver: mysql
+  url: "mysql://app:hunter2@localhost/app"
+schema:
+  file_patern: "*.sql"
+  exclude: ["sub/*.sql"]
+migrations:
+  table: History

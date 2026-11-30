@@ -1,0 +1,52 @@
+# golangci-lint v2 configuration. Keep the version in sync with the Makefile
+# (GOLANGCI_LINT_VERSION) and .github/workflows/ci.yml.
+version: "2"
+
+run:
+  # Lint the integration tests too.
+  build-tags:
+    - integration
+
+linters:
+  # errcheck, govet, ineffassign, staticcheck and unused.
+  default: standard
+  enable:
+    - errorlint    # errors.Is/As and %w instead of comparisons and %v
+    - gosec        # security problems
+    - misspell
+    - nolintlint   # //nolint directives must name a linter and say why
+    - revive       # style, documentation of exported identifiers
+    - unconvert
+    - unparam
+    - usestdlibvars
+  settings:
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    presets:
+      # Unchecked errors of Close, Flush, fmt.Print* and similar calls on
+      # writes whose failure is not actionable (terminal output, read-only
+      # files). Write paths that matter check their errors explicitly.
+      - std-error-handling
+    rules:
+      # Tests create files, run subprocesses and use fixed paths on purpose.
+      - path: _test\.go
+        linters: [gosec]
+      # Project files are meant to be committed and shared and hold no
+      # secrets (credentials come from the environment), so the conventional
+      # 0755/0644 permissions are intended.
+      - path: internal/project/
+        linters: [gosec]
+        text: "G301|G302|G306"
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    gofmt:
+      simplify: true
+    goimports:
+      local-prefixes:
+        - github.com/migraguard/migra-guard

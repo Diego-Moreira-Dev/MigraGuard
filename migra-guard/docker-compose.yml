@@ -1,0 +1,19 @@
+# PostgreSQL for integration tests, as an alternative to "make db-up":
+#   docker compose up -d --wait
+#   MIGRAGUARD_TEST_DATABASE_URL='postgres://postgres:migraguard@127.0.0.1:55432/postgres?sslmode=disable' \
+#     go test -tags integration ./...
+# POSTGRES_VERSION selects the server version (14 to 18).
+services:
+  postgres:
+    image: docker.io/library/postgres:${POSTGRES_VERSION:-17}
+    environment:
+      POSTGRES_PASSWORD: migraguard
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"]
+      interval: 2s
+      timeout: 5s
+      retries: 30

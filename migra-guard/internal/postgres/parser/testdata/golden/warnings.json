@@ -1,0 +1,214 @@
+{
+  "schema": {
+    "schemas": [
+      {
+        "name": "public",
+        "tables": [
+          {
+            "schema": "public",
+            "name": "child",
+            "columns": [
+              {
+                "name": "id",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "warnings.sql",
+                  "line": 5,
+                  "column": 5
+                }
+              },
+              {
+                "name": "parent_id",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "warnings.sql",
+                  "line": 6,
+                  "column": 5
+                }
+              },
+              {
+                "name": "tags",
+                "type": {
+                  "name": "text",
+                  "array": true
+                },
+                "not_null": false,
+                "source": {
+                  "file": "warnings.sql",
+                  "line": 7,
+                  "column": 5
+                }
+              },
+              {
+                "name": "code",
+                "type": {
+                  "name": "text"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "warnings.sql",
+                  "line": 8,
+                  "column": 5
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "child_pkey",
+              "columns": [
+                "id"
+              ],
+              "source": {
+                "file": "warnings.sql",
+                "line": 5,
+                "column": 16
+              }
+            },
+            "foreign_keys": [
+              {
+                "name": "child_parent_id_fkey",
+                "columns": [
+                  "parent_id"
+                ],
+                "ref_schema": "public",
+                "ref_table": "parent",
+                "ref_columns": [
+                  "id"
+                ],
+                "on_update": "NO ACTION",
+                "on_delete": "SET NULL",
+                "match": "SIMPLE",
+                "source": {
+                  "file": "warnings.sql",
+                  "line": 6,
+                  "column": 32
+                }
+              }
+            ],
+            "indexes": [
+              {
+                "name": "child_code_again",
+                "method": "btree",
+                "keys": [
+                  {
+                    "column": "code"
+                  }
+                ],
+                "source": {
+                  "file": "warnings.sql",
+                  "line": 12,
+                  "column": 34
+                }
+              },
+              {
+                "name": "child_code_idx",
+                "method": "btree",
+                "keys": [
+                  {
+                    "column": "code"
+                  }
+                ],
+                "source": {
+                  "file": "warnings.sql",
+                  "line": 11,
+                  "column": 17
+                }
+              },
+              {
+                "name": "child_id_idx",
+                "unique": true,
+                "method": "btree",
+                "keys": [
+                  {
+                    "column": "id"
+                  }
+                ],
+                "source": {
+                  "file": "warnings.sql",
+                  "line": 13,
+                  "column": 24
+                }
+              }
+            ],
+            "source": {
+              "file": "warnings.sql",
+              "line": 4,
+              "column": 14
+            }
+          },
+          {
+            "schema": "public",
+            "name": "parent",
+            "columns": [
+              {
+                "name": "id",
+                "type": {
+                  "name": "bigint"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "warnings.sql",
+                  "line": 2,
+                  "column": 22
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "parent_pkey",
+              "columns": [
+                "id"
+              ],
+              "source": {
+                "file": "warnings.sql",
+                "line": 2,
+                "column": 32
+              }
+            },
+            "source": {
+              "file": "warnings.sql",
+              "line": 2,
+              "column": 14
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "file": "warnings.sql",
+      "line": 6,
+      "column": 32,
+      "message": "foreign key from public.child(parent_id) to public.parent(id) compares different types (integer and bigint); use the same type to avoid conversions and surprises"
+    },
+    {
+      "file": "warnings.sql",
+      "line": 6,
+      "column": 32,
+      "message": "ON DELETE SET NULL on table public.child will fail: column \"parent_id\" is NOT NULL"
+    },
+    {
+      "file": "warnings.sql",
+      "line": 7,
+      "column": 10,
+      "message": "array sizes are not enforced by PostgreSQL; text[] is the same type without them"
+    },
+    {
+      "file": "warnings.sql",
+      "line": 12,
+      "column": 34,
+      "message": "index \"child_code_again\" duplicates index \"child_code_idx\""
+    },
+    {
+      "file": "warnings.sql",
+      "line": 13,
+      "column": 24,
+      "message": "index \"child_id_idx\" duplicates the index of primary key \"child_pkey\""
+    }
+  ]
+}

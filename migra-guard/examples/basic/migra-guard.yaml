@@ -1,0 +1,15 @@
+# Example project: the schema of the MigraGuard specification, in the style of
+# a Knex application (namespaces, camelCase identifiers, named primary keys).
+version: 1
+
+database:
+  driver: postgres
+  url: ${MIGRAGUARD_DATABASE_URL}
+
+schema:
+  path: ./schema
+  file_pattern: "*.sql"
+
+migrations:
+  directory: ./migrations
+  table: migra_guard.migrations

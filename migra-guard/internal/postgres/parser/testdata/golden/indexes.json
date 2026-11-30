@@ -1,0 +1,227 @@
+{
+  "schema": {
+    "schemas": [
+      {
+        "name": "public",
+        "tables": [
+          {
+            "schema": "public",
+            "name": "event",
+            "columns": [
+              {
+                "name": "id",
+                "type": {
+                  "name": "bigint"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "indexes.sql",
+                  "line": 2,
+                  "column": 5
+                }
+              },
+              {
+                "name": "kind",
+                "type": {
+                  "name": "text"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "indexes.sql",
+                  "line": 3,
+                  "column": 5
+                }
+              },
+              {
+                "name": "payload",
+                "type": {
+                  "name": "jsonb"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "indexes.sql",
+                  "line": 4,
+                  "column": 5
+                }
+              },
+              {
+                "name": "created_at",
+                "type": {
+                  "name": "timestamp with time zone"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "indexes.sql",
+                  "line": 5,
+                  "column": 5
+                }
+              },
+              {
+                "name": "deleted_at",
+                "type": {
+                  "name": "timestamp with time zone"
+                },
+                "not_null": false,
+                "source": {
+                  "file": "indexes.sql",
+                  "line": 6,
+                  "column": 5
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "event_pkey",
+              "columns": [
+                "id"
+              ],
+              "source": {
+                "file": "indexes.sql",
+                "line": 2,
+                "column": 15
+              }
+            },
+            "indexes": [
+              {
+                "name": "event_created_at_id_idx",
+                "method": "btree",
+                "keys": [
+                  {
+                    "column": "created_at",
+                    "nulls_first": true
+                  },
+                  {
+                    "column": "id",
+                    "descending": true
+                  }
+                ],
+                "source": {
+                  "file": "indexes.sql",
+                  "line": 12,
+                  "column": 17
+                }
+              },
+              {
+                "name": "event_created_at_idx",
+                "method": "brin",
+                "keys": [
+                  {
+                    "column": "created_at"
+                  }
+                ],
+                "source": {
+                  "file": "indexes.sql",
+                  "line": 15,
+                  "column": 17
+                }
+              },
+              {
+                "name": "event_created_desc",
+                "method": "btree",
+                "keys": [
+                  {
+                    "column": "created_at",
+                    "descending": true,
+                    "nulls_first": true
+                  }
+                ],
+                "source": {
+                  "file": "indexes.sql",
+                  "line": 11,
+                  "column": 36
+                }
+              },
+              {
+                "name": "event_kind_hash",
+                "method": "hash",
+                "keys": [
+                  {
+                    "column": "kind"
+                  }
+                ],
+                "source": {
+                  "file": "indexes.sql",
+                  "line": 16,
+                  "column": 47
+                }
+              },
+              {
+                "name": "event_kind_idx",
+                "method": "btree",
+                "keys": [
+                  {
+                    "column": "kind"
+                  }
+                ],
+                "source": {
+                  "file": "indexes.sql",
+                  "line": 9,
+                  "column": 17
+                }
+              },
+              {
+                "name": "event_kind_idx1",
+                "method": "btree",
+                "keys": [
+                  {
+                    "column": "kind"
+                  }
+                ],
+                "source": {
+                  "file": "indexes.sql",
+                  "line": 10,
+                  "column": 17
+                }
+              },
+              {
+                "name": "event_lower_expr_idx",
+                "unique": true,
+                "method": "btree",
+                "keys": [
+                  {
+                    "expression": "lower(kind)"
+                  },
+                  {
+                    "expression": "payload -\u003e\u003e 'source'"
+                  }
+                ],
+                "where": "deleted_at IS NULL",
+                "source": {
+                  "file": "indexes.sql",
+                  "line": 13,
+                  "column": 24
+                }
+              },
+              {
+                "name": "event_payload_idx",
+                "method": "gin",
+                "keys": [
+                  {
+                    "column": "payload"
+                  }
+                ],
+                "source": {
+                  "file": "indexes.sql",
+                  "line": 14,
+                  "column": 17
+                }
+              }
+            ],
+            "source": {
+              "file": "indexes.sql",
+              "line": 1,
+              "column": 14
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "file": "indexes.sql",
+      "line": 10,
+      "column": 17,
+      "message": "index \"event_kind_idx1\" duplicates index \"event_kind_idx\""
+    }
+  ]
+}

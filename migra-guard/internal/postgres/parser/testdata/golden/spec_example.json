@@ -1,0 +1,162 @@
+{
+  "schema": {
+    "schemas": [
+      {
+        "name": "general",
+        "tables": [
+          {
+            "schema": "general",
+            "name": "site",
+            "columns": [
+              {
+                "name": "site_id",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "default": "nextval('general.site_site_id_seq'::regclass)",
+                "sequence": "site_site_id_seq",
+                "source": {
+                  "file": "spec_example.sql",
+                  "line": 5,
+                  "column": 5
+                }
+              },
+              {
+                "name": "site_name",
+                "type": {
+                  "name": "character varying",
+                  "length": 100
+                },
+                "not_null": true,
+                "source": {
+                  "file": "spec_example.sql",
+                  "line": 6,
+                  "column": 5
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "site_pkey",
+              "columns": [
+                "site_id"
+              ],
+              "source": {
+                "file": "spec_example.sql",
+                "line": 5,
+                "column": 20
+              }
+            },
+            "source": {
+              "file": "spec_example.sql",
+              "line": 4,
+              "column": 14
+            }
+          }
+        ],
+        "source": {
+          "file": "spec_example.sql",
+          "line": 2,
+          "column": 1
+        }
+      },
+      {
+        "name": "public",
+        "tables": []
+      },
+      {
+        "name": "user",
+        "tables": [
+          {
+            "schema": "user",
+            "name": "department",
+            "columns": [
+              {
+                "name": "department_id",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "default": "nextval('\"user\".department_department_id_seq'::regclass)",
+                "sequence": "department_department_id_seq",
+                "source": {
+                  "file": "spec_example.sql",
+                  "line": 12,
+                  "column": 5
+                }
+              },
+              {
+                "name": "department_name",
+                "type": {
+                  "name": "character varying",
+                  "length": 50
+                },
+                "not_null": true,
+                "source": {
+                  "file": "spec_example.sql",
+                  "line": 13,
+                  "column": 5
+                }
+              },
+              {
+                "name": "site_id",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "spec_example.sql",
+                  "line": 14,
+                  "column": 5
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "department_pkey",
+              "columns": [
+                "department_id"
+              ],
+              "source": {
+                "file": "spec_example.sql",
+                "line": 12,
+                "column": 26
+              }
+            },
+            "foreign_keys": [
+              {
+                "name": "department_site_id_fkey",
+                "columns": [
+                  "site_id"
+                ],
+                "ref_schema": "general",
+                "ref_table": "site",
+                "ref_columns": [
+                  "site_id"
+                ],
+                "on_update": "NO ACTION",
+                "on_delete": "NO ACTION",
+                "match": "SIMPLE",
+                "source": {
+                  "file": "spec_example.sql",
+                  "line": 14,
+                  "column": 30
+                }
+              }
+            ],
+            "source": {
+              "file": "spec_example.sql",
+              "line": 11,
+              "column": 14
+            }
+          }
+        ],
+        "source": {
+          "file": "spec_example.sql",
+          "line": 9,
+          "column": 1
+        }
+      }
+    ]
+  },
+  "warnings": []
+}

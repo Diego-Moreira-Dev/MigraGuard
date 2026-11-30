@@ -1,0 +1,215 @@
+{
+  "schema": {
+    "schemas": [
+      {
+        "name": "general",
+        "tables": [
+          {
+            "schema": "general",
+            "name": "site",
+            "columns": [
+              {
+                "name": "siteId",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "default": "nextval('general.\"site_siteId_seq\"'::regclass)",
+                "sequence": "site_siteId_seq",
+                "source": {
+                  "file": "knex_style.sql",
+                  "line": 7,
+                  "column": 5
+                }
+              },
+              {
+                "name": "siteName",
+                "type": {
+                  "name": "character varying",
+                  "length": 100
+                },
+                "not_null": true,
+                "source": {
+                  "file": "knex_style.sql",
+                  "line": 8,
+                  "column": 5
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "SITE_ID_PKEY",
+              "columns": [
+                "siteId"
+              ],
+              "source": {
+                "file": "knex_style.sql",
+                "line": 7,
+                "column": 21
+              }
+            },
+            "source": {
+              "file": "knex_style.sql",
+              "line": 6,
+              "column": 14
+            }
+          }
+        ],
+        "source": {
+          "file": "knex_style.sql",
+          "line": 3,
+          "column": 1
+        }
+      },
+      {
+        "name": "public",
+        "tables": []
+      },
+      {
+        "name": "user",
+        "tables": [
+          {
+            "schema": "user",
+            "name": "department",
+            "columns": [
+              {
+                "name": "departmentId",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "default": "nextval('\"user\".\"department_departmentId_seq\"'::regclass)",
+                "sequence": "department_departmentId_seq",
+                "source": {
+                  "file": "knex_style.sql",
+                  "line": 12,
+                  "column": 5
+                }
+              },
+              {
+                "name": "departmentName",
+                "type": {
+                  "name": "character varying",
+                  "length": 50
+                },
+                "not_null": true,
+                "source": {
+                  "file": "knex_style.sql",
+                  "line": 13,
+                  "column": 5
+                }
+              },
+              {
+                "name": "siteId",
+                "type": {
+                  "name": "integer"
+                },
+                "not_null": true,
+                "source": {
+                  "file": "knex_style.sql",
+                  "line": 14,
+                  "column": 5
+                }
+              },
+              {
+                "name": "isActive",
+                "type": {
+                  "name": "boolean"
+                },
+                "not_null": true,
+                "default": "true",
+                "source": {
+                  "file": "knex_style.sql",
+                  "line": 15,
+                  "column": 5
+                }
+              },
+              {
+                "name": "countryCode",
+                "type": {
+                  "name": "character",
+                  "length": 2
+                },
+                "not_null": true,
+                "default": "'BR'",
+                "source": {
+                  "file": "knex_style.sql",
+                  "line": 16,
+                  "column": 5
+                }
+              },
+              {
+                "name": "settings",
+                "type": {
+                  "name": "json"
+                },
+                "not_null": true,
+                "default": "'{}'::pg_catalog.json",
+                "source": {
+                  "file": "knex_style.sql",
+                  "line": 17,
+                  "column": 5
+                }
+              },
+              {
+                "name": "createdAt",
+                "type": {
+                  "name": "timestamp with time zone"
+                },
+                "not_null": true,
+                "default": "current_timestamp",
+                "source": {
+                  "file": "knex_style.sql",
+                  "line": 18,
+                  "column": 5
+                }
+              }
+            ],
+            "primary_key": {
+              "name": "DEPARTMENT_ID_PKEY",
+              "columns": [
+                "departmentId"
+              ],
+              "source": {
+                "file": "knex_style.sql",
+                "line": 12,
+                "column": 27
+              }
+            },
+            "foreign_keys": [
+              {
+                "name": "department_siteId_fkey",
+                "columns": [
+                  "siteId"
+                ],
+                "ref_schema": "general",
+                "ref_table": "site",
+                "ref_columns": [
+                  "siteId"
+                ],
+                "on_update": "NO ACTION",
+                "on_delete": "NO ACTION",
+                "match": "SIMPLE",
+                "source": {
+                  "file": "knex_style.sql",
+                  "line": 14,
+                  "column": 31
+                }
+              }
+            ],
+            "source": {
+              "file": "knex_style.sql",
+              "line": 11,
+              "column": 14
+            }
+          }
+        ],
+        "source": {
+          "file": "knex_style.sql",
+          "line": 4,
+          "column": 1
+        }
+      }
+    ]
+  },
+  "warnings": []
+}
